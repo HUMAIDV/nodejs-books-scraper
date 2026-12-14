@@ -8,6 +8,7 @@ const [format] = process.argv.slice(3)
 
 function convertToCSV(books) {
     const headers = ["title", "price", "availability", "rating", "bookUrl"];
+
     const rows = books.map(book => {
         return headers.map(header => {
             const value = String(book[header] ?? "");
@@ -47,7 +48,6 @@ async function scrapeBooks() {
                 const bookUrl = $(element).find("h3 a").attr("href") || "Url unavailable"
 
                 books.push({ title, price, availability, rating, bookUrl })
-
             });
             const nextPage = $("li.next a").attr("href")
             currentUrl = nextPage ? new URL(nextPage, currentUrl).href : null;
